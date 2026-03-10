@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+service Sistema {
+  rpc Notas (NotasRequest) returns (NotasResponse);
+  rpc Grupo (GrupoRequest) returns (GrupoResponse);
+  rpc Evaluaciones (EvaluacionesRequest) returns (EvaluacionesResponse);
+}
+
+message NotasRequest {
+  string estudiante = 1;
+}
+
+message NotasResponse {
+  float promedio = 1;
+}
+
+message GrupoRequest {
+  string apellido = 1;
+}
+
+message GrupoResponse {
+  string grupo_trabajo = 1;
+}
+
+message EvaluacionesRequest {}
+
+message EvaluacionesResponse {
+  repeated string evaluaciones = 1;
+}
